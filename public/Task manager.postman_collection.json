@@ -1,0 +1,189 @@
+{
+  "info": {
+    "_postman_id": "5a2c9795-26c7-4a36-8fe1-822b0ef1472a",
+    "name": "Task manager",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54468947",
+    "_collection_link": "https://go.postman.co/collection/54468947-5a2c9795-26c7-4a36-8fe1-822b0ef1472a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Task list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "1",
+              "description": "-1 for all tasks list",
+              "disabled": true
+            },
+            {
+              "key": "filter[status]",
+              "value": "done",
+              "disabled": true
+            },
+            {
+              "key": "filter[search]",
+              "value": "task2",
+              "disabled": true
+            },
+            {
+              "key": "page",
+              "value": "2",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Store Task",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Requested-With",
+            "value": "XMLHttpRequest",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "task1",
+              "type": "text",
+              "uuid": "d70eb155-343f-4a3c-932e-b11d78a6a11b"
+            },
+            {
+              "key": "description",
+              "value": "This ia a new task !",
+              "type": "text",
+              "uuid": "a273a811-ec07-4ffd-96ae-674156ff166a"
+            },
+            {
+              "key": "priority",
+              "value": "high",
+              "description": "low,medium,high",
+              "type": "text",
+              "uuid": "c0e0f73a-f616-437c-8467-8dc1fd582db6"
+            },
+            {
+              "key": "due_date",
+              "value": "2026-05-06",
+              "description": "YYYY-MM-DD",
+              "type": "text",
+              "uuid": "0f40fb86-8d61-44a3-9b1e-ae6cdaf7f5c1"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Requested-With",
+            "value": "XMLHttpRequest",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Task3\",\r\n  \"description\": \"Finish backend and frontend\",\r\n  \"priority\": \"medium\",\r\n  \"status\": \"todo\",\r\n  \"due_date\": \"2026-05-20\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/tasks/3",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "tasks",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/tasks/2",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "tasks",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
